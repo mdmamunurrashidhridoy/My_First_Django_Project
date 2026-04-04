@@ -31,4 +31,12 @@ def post_update(request, id):
     else:
         form = PostForm(instance=post)
     return render(request, 'blog/post_create.html', {'form':form})
+
+def post_delete(request, id):
+    post = get_object_or_404(Post, id=id)
+    if request.method == 'POST':
+        post.delete()
+        return redirect('post_list')
+    return render(request, 'blog/post_confirm_delete.html', {'post': post})
+        
     
